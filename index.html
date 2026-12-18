@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bhagavad Gita - Chapter 2</title>
+
+    <style>
+        body {
+            font-family: Georgia, serif;
+            background-color: #fff8e7;
+            color: #392b20;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #704214;
+            color: white;
+            text-align: center;
+            padding: 30px 15px;
+        }
+
+        header h1 {
+            font-size: 30px;
+        }
+
+        .intro {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .verse {
+            background-color: white;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 3px 8px #d6c5a5;
+        }
+
+        .verse h2 {
+            color: #a0522d;
+        }
+
+        .sanskrit {
+            font-size: 21px;
+            line-height: 1.8;
+            color: #8b4513;
+            text-align: center;
+        }
+
+        .translation {
+            line-height: 1.7;
+            font-size: 16px;
+        }
+
+        button {
+            background-color: #a0522d;
+            color: white;
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #704214;
+        }
+
+        footer {
+            background-color: #704214;
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>श्रीमद्भगवद्गीता</h1>
+        <h2>Bhagavad Gita</h2>
+        <h3>Chapter 2 – Sāṅkhya-yoga</h3>
+        <p>Contents of the Gītā Summarized</p>
+    </header>
+
+    <div class="intro">
+        <h2>Welcome to Chapter 2</h2>
+        <p>
+            Explore the divine teachings of Lord Krishna
+            to Arjuna about the eternal soul, duty,
+            knowledge and spiritual wisdom.
+        </p>
+        <p><b>Total Verses: 72</b></p>
+    </div>
+
+    <main>
+
+        <!-- Verse 1 -->
+
+        <section class="verse">
+            <h2>Bhagavad Gita 2.1</h2>
+
+            <p class="sanskrit">
+                सञ्जय उवाच<br>
+                तं तथा कृपयाविष्टमश्रुपूर्णाकुलेक्षणम् ।<br>
+                विषीदन्तमिदं वाक्यमुवाच मधुसूदनः ॥
+            </p>
+
+            <h3>Translation</h3>
+
+            <p class="translation">
+                Read the complete translation of this
+                verse on Vedabase.
+            </p>
+
+            <button onclick="openVerse(1)">
+                Read Translation
+            </button>
+        </section>
+
+        <!-- Verse 2 -->
+
+        <section class="verse">
+            <h2>Bhagavad Gita 2.2</h2>
+
+            <p class="sanskrit">
+                श्रीभगवानुवाच<br>
+                कुतस्त्वा कश्मलमिदं विषमे समुपस्थितम् ।<br>
+                अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन ॥
+            </p>
+
+            <h3>Translation</h3>
+
+            <p class="translation">
+                Read the complete translation of this
+                verse on Vedabase.
+            </p>
+
+            <button onclick="openVerse(2)">
+                Read Translation
+            </button>
+        </section>
+
+        <!-- Verse 3 -->
+
+        <section class="verse">
+            <h2>Bhagavad Gita 2.3</h2>
+
+            <p class="sanskrit">
+                क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते ।
+                <br>
+                क्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप ॥
+            </p>
+
+            <h3>Translation</h3>
+
+            <p class="translation">
+                Read the complete translation of this
+                verse on Vedabase.
+            </p>
+
+            <button onclick="openVerse(3)">
+                Read Translation
+            </button>
+        </section>
+
+        <!-- Add more verses here -->
+
+    </main>
+
+    <footer>
+        <p>Hare Krishna! 🙏</p>
+        <p>Learn. Understand. Apply.</p>
+    </footer>
+
+    <script>
+
+        function openVerse(number) {
+
+            let url =
+            "https://vedabase.io/en/library/bg/2/" + number + "/";
+
+            window.open(url, "_blank");
+
+        }
+
+    </script>
+
+</body>
+</html>
