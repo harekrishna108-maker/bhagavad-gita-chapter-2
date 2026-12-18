@@ -4,41 +4,66 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
 
     <title>Bhagavad Gita - Chapter 2</title>
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
         body {
-            font-family: Georgia, serif;
-            background-color: #fff8e7;
-            color: #392b20;
             margin: 0;
-            padding: 0;
+            font-family: Georgia, serif;
+            background: #fff8e9;
+            color: #392b20;
         }
 
         header {
-            background-color: #704214;
+            background: #704214;
             color: white;
             text-align: center;
-            padding: 30px 15px;
+            padding: 35px 15px;
         }
 
         header h1 {
-            font-size: 30px;
+            font-size: 32px;
+        }
+
+        header p {
+            color: #ffe4b5;
         }
 
         .intro {
             text-align: center;
-            padding: 20px;
+            padding: 25px 15px;
+        }
+
+        .search {
+            display: block;
+            width: 90%;
+            max-width: 500px;
+            margin: 20px auto;
+            padding: 13px;
+            border: 1px solid #c5a47e;
+            border-radius: 8px;
+            font-size: 16px;
+        }
+
+        #verses {
+            max-width: 850px;
+            margin: auto;
+            padding: 10px;
         }
 
         .verse {
-            background-color: white;
-            margin: 20px;
-            padding: 20px;
+            background: white;
+            margin: 20px 0;
+            padding: 25px;
             border-radius: 12px;
-            box-shadow: 0 3px 8px #d6c5a5;
+            box-shadow: 0 3px 10px #dfd0b9;
         }
 
         .verse h2 {
@@ -46,35 +71,49 @@
         }
 
         .sanskrit {
-            font-size: 21px;
-            line-height: 1.8;
-            color: #8b4513;
+            font-size: 23px;
+            line-height: 2;
             text-align: center;
+            color: #8b4513;
+        }
+
+        .transliteration {
+            text-align: center;
+            font-style: italic;
+            line-height: 1.8;
+            color: #765c42;
         }
 
         .translation {
-            line-height: 1.7;
-            font-size: 16px;
+            line-height: 1.8;
+            font-size: 17px;
         }
 
-        button {
-            background-color: #a0522d;
+        .button {
+            display: inline-block;
+            background: #a0522d;
             color: white;
-            padding: 10px 18px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
+            padding: 11px 18px;
+            margin-top: 10px;
+            border-radius: 7px;
+            text-decoration: none;
         }
 
-        button:hover {
-            background-color: #704214;
+        .button:hover {
+            background: #704214;
+        }
+
+        .status {
+            text-align: center;
+            padding: 15px;
         }
 
         footer {
-            background-color: #704214;
+            background: #704214;
             color: white;
             text-align: center;
-            padding: 15px;
+            padding: 20px;
+            margin-top: 30px;
         }
     </style>
 </head>
@@ -88,106 +127,204 @@
         <p>Contents of the Gītā Summarized</p>
     </header>
 
-    <div class="intro">
+    <section class="intro">
         <h2>Welcome to Chapter 2</h2>
+
         <p>
-            Explore the divine teachings of Lord Krishna
-            to Arjuna about the eternal soul, duty,
-            knowledge and spiritual wisdom.
+            Explore the teachings of Lord Krishna
+            to Arjuna about the eternal soul,
+            duty, knowledge and devotion.
         </p>
-        <p><b>Total Verses: 72</b></p>
-    </div>
 
-    <main>
+        <h3>72 Divine Verses</h3>
+    </section>
 
-        <!-- Verse 1 -->
+    <input
+        type="text"
+        id="search"
+        class="search"
+        placeholder="Search verse number or Sanskrit text..."
+    >
 
-        <section class="verse">
-            <h2>Bhagavad Gita 2.1</h2>
+    <p id="status" class="status">
+        Loading verses from Vedabase...
+    </p>
 
-            <p class="sanskrit">
-                सञ्जय उवाच<br>
-                तं तथा कृपयाविष्टमश्रुपूर्णाकुलेक्षणम् ।<br>
-                विषीदन्तमिदं वाक्यमुवाच मधुसूदनः ॥
-            </p>
-
-            <h3>Translation</h3>
-
-            <p class="translation">
-                Read the complete translation of this
-                verse on Vedabase.
-            </p>
-
-            <button onclick="openVerse(1)">
-                Read Translation
-            </button>
-        </section>
-
-        <!-- Verse 2 -->
-
-        <section class="verse">
-            <h2>Bhagavad Gita 2.2</h2>
-
-            <p class="sanskrit">
-                श्रीभगवानुवाच<br>
-                कुतस्त्वा कश्मलमिदं विषमे समुपस्थितम् ।<br>
-                अनार्यजुष्टमस्वर्ग्यमकीर्तिकरमर्जुन ॥
-            </p>
-
-            <h3>Translation</h3>
-
-            <p class="translation">
-                Read the complete translation of this
-                verse on Vedabase.
-            </p>
-
-            <button onclick="openVerse(2)">
-                Read Translation
-            </button>
-        </section>
-
-        <!-- Verse 3 -->
-
-        <section class="verse">
-            <h2>Bhagavad Gita 2.3</h2>
-
-            <p class="sanskrit">
-                क्लैब्यं मा स्म गमः पार्थ नैतत्त्वय्युपपद्यते ।
-                <br>
-                क्षुद्रं हृदयदौर्बल्यं त्यक्त्वोत्तिष्ठ परन्तप ॥
-            </p>
-
-            <h3>Translation</h3>
-
-            <p class="translation">
-                Read the complete translation of this
-                verse on Vedabase.
-            </p>
-
-            <button onclick="openVerse(3)">
-                Read Translation
-            </button>
-        </section>
-
-        <!-- Add more verses here -->
-
-    </main>
+    <main id="verses"></main>
 
     <footer>
-        <p>Hare Krishna! 🙏</p>
+        <h3>Hare Krishna! 🙏</h3>
         <p>Learn. Understand. Apply.</p>
+        <p>Bhagavad Gita – Chapter 2</p>
     </footer>
 
     <script>
 
-        function openVerse(number) {
+        const container =
+            document.getElementById("verses");
 
-            let url =
-            "https://vedabase.io/en/library/bg/2/" + number + "/";
+        const status =
+            document.getElementById("status");
 
-            window.open(url, "_blank");
+        const search =
+            document.getElementById("search");
+
+        let allVerses = [];
+
+        async function loadVerses() {
+
+            try {
+
+                for (let i = 1; i <= 72; i++) {
+
+                    const url =
+                        `https://vedabase.cc/api/v1/verse/bg/2/${i}?lang=en`;
+
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error(
+                            "Could not load verse " + i
+                        );
+                    }
+
+                    const data = await response.json();
+
+                    allVerses.push(data);
+
+                    status.textContent =
+                        `Loading verse ${i} of 72...`;
+                }
+
+                displayVerses(allVerses);
+
+                status.textContent =
+                    "All 72 verses loaded successfully!";
+
+            } catch (error) {
+
+                status.textContent =
+                    "Unable to load verses. Please refresh the page.";
+
+                console.error(error);
+
+            }
+        }
+
+        function displayVerses(verses) {
+
+            container.innerHTML = "";
+
+            verses.forEach(verse => {
+
+                const card =
+                    document.createElement("section");
+
+                card.className = "verse";
+
+                const title =
+                    document.createElement("h2");
+
+                title.textContent =
+                    `Bhagavad Gita ${verse.ref || ""}`;
+
+                const sanskritTitle =
+                    document.createElement("h3");
+
+                sanskritTitle.textContent = "Sanskrit";
+
+                const sanskrit =
+                    document.createElement("p");
+
+                sanskrit.className = "sanskrit";
+
+                sanskrit.textContent =
+                    verse.devanagari || "Text unavailable";
+
+                const transliterationTitle =
+                    document.createElement("h3");
+
+                transliterationTitle.textContent =
+                    "Transliteration";
+
+                const transliteration =
+                    document.createElement("p");
+
+                transliteration.className =
+                    "transliteration";
+
+                transliteration.textContent =
+                    verse.transliteration || "";
+
+                const translationTitle =
+                    document.createElement("h3");
+
+                translationTitle.textContent =
+                    "English Translation";
+
+                const translation =
+                    document.createElement("p");
+
+                translation.className = "translation";
+
+                translation.textContent =
+                    verse.translation ||
+                    "Please read the translation on Vedabase.";
+
+                const link =
+                    document.createElement("a");
+
+                link.className = "button";
+
+                link.href =
+                    verse.url ||
+                    `https://vedabase.io/en/library/bg/2/${verse.ref.split("/").pop()}/`;
+
+                link.target = "_blank";
+
+                link.rel = "noopener noreferrer";
+
+                link.textContent =
+                    "Read on Vedabase";
+
+                card.append(
+                    title,
+                    sanskritTitle,
+                    sanskrit,
+                    transliterationTitle,
+                    transliteration,
+                    translationTitle,
+                    translation,
+                    link
+                );
+
+                container.appendChild(card);
+
+            });
 
         }
+
+        search.addEventListener("input", function () {
+
+            const query =
+                search.value.toLowerCase().trim();
+
+            const filtered =
+                allVerses.filter(verse => {
+
+                    return (
+                        verse.ref?.toLowerCase().includes(query) ||
+                        verse.devanagari?.toLowerCase().includes(query) ||
+                        verse.translation?.toLowerCase().includes(query)
+                    );
+
+                });
+
+            displayVerses(filtered);
+
+        });
+
+        loadVerses();
 
     </script>
 
