@@ -4,8 +4,7 @@
 
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>Bhagavad Gita - Chapter 2</title>
 
@@ -22,7 +21,7 @@
         }
 
         header {
-            background: #704214;
+            background: linear-gradient(135deg, #542d13, #a0522d);
             color: white;
             text-align: center;
             padding: 35px 15px;
@@ -39,17 +38,27 @@
         .intro {
             text-align: center;
             padding: 25px 15px;
+            line-height: 1.7;
         }
 
-        .search {
-            display: block;
+        .search-box {
+            text-align: center;
+            padding: 10px;
+        }
+
+        #search {
             width: 90%;
             max-width: 500px;
-            margin: 20px auto;
-            padding: 13px;
-            border: 1px solid #c5a47e;
+            padding: 14px;
+            border: 1px solid #b68b62;
             border-radius: 8px;
             font-size: 16px;
+        }
+
+        .progress {
+            text-align: center;
+            color: #704214;
+            padding: 10px;
         }
 
         #verses {
@@ -60,33 +69,24 @@
 
         .verse {
             background: white;
-            margin: 20px 0;
-            padding: 25px;
+            margin: 18px 0;
+            padding: 23px;
             border-radius: 12px;
             box-shadow: 0 3px 10px #dfd0b9;
+            border-left: 5px solid #a0522d;
         }
 
         .verse h2 {
             color: #a0522d;
         }
 
-        .sanskrit {
-            font-size: 23px;
-            line-height: 2;
-            text-align: center;
-            color: #8b4513;
+        .verse p {
+            line-height: 1.8;
         }
 
-        .transliteration {
-            text-align: center;
-            font-style: italic;
-            line-height: 1.8;
-            color: #765c42;
-        }
-
-        .translation {
-            line-height: 1.8;
-            font-size: 17px;
+        .number {
+            color: #9b6b39;
+            font-size: 14px;
         }
 
         .button {
@@ -103,17 +103,39 @@
             background: #704214;
         }
 
-        .status {
-            text-align: center;
-            padding: 15px;
+        .navigation {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .navigation button {
+            padding: 11px 18px;
+            border: none;
+            background: #704214;
+            color: white;
+            border-radius: 7px;
+            cursor: pointer;
         }
 
         footer {
-            background: #704214;
+            background: #542d13;
             color: white;
             text-align: center;
-            padding: 20px;
+            padding: 25px;
             margin-top: 30px;
+        }
+
+        @media (max-width: 600px) {
+            header h1 {
+                font-size: 26px;
+            }
+
+            .verse {
+                padding: 17px;
+            }
         }
     </style>
 </head>
@@ -122,40 +144,69 @@
 
     <header>
         <h1>श्रीमद्भगवद्गीता</h1>
+
         <h2>Bhagavad Gita</h2>
+
         <h3>Chapter 2 – Sāṅkhya-yoga</h3>
+
         <p>Contents of the Gītā Summarized</p>
     </header>
 
     <section class="intro">
+
         <h2>Welcome to Chapter 2</h2>
 
         <p>
-            Explore the teachings of Lord Krishna
-            to Arjuna about the eternal soul,
-            duty, knowledge and devotion.
+            Explore the transcendental teachings of
+            Lord Krishna to Arjuna about the eternal soul,
+            duty, knowledge and spiritual wisdom.
         </p>
 
         <h3>72 Divine Verses</h3>
+
+        <p>
+            Select any verse to read its Sanskrit text,
+            translation and purport on Vedabase.
+        </p>
+
     </section>
 
-    <input
-        type="text"
-        id="search"
-        class="search"
-        placeholder="Search verse number or Sanskrit text..."
-    >
+    <div class="search-box">
 
-    <p id="status" class="status">
-        Loading verses from Vedabase...
+        <input
+            type="text"
+            id="search"
+            placeholder="Search verse (e.g. 2.47 or 47)"
+        >
+
+    </div>
+
+    <p id="count" class="progress">
+        Showing 72 verses
     </p>
 
     <main id="verses"></main>
 
+    <div class="navigation">
+
+        <button onclick="goToFirst()">
+            First Verse
+        </button>
+
+        <button onclick="goToLast()">
+            Last Verse
+        </button>
+
+    </div>
+
     <footer>
-        <h3>Hare Krishna! 🙏</h3>
+
+        <h2>Hare Krishna! 🙏</h2>
+
         <p>Learn. Understand. Apply.</p>
+
         <p>Bhagavad Gita – Chapter 2</p>
+
     </footer>
 
     <script>
@@ -163,138 +214,84 @@
         const container =
             document.getElementById("verses");
 
-        const status =
-            document.getElementById("status");
-
         const search =
             document.getElementById("search");
 
-        let allVerses = [];
+        const count =
+            document.getElementById("count");
 
-        async function loadVerses() {
+        // Generate all 72 verse cards
 
-            try {
+        const verses = [];
 
-                for (let i = 1; i <= 72; i++) {
+        for (let i = 1; i <= 72; i++) {
 
-                    const url =
-                        `https://vedabase.cc/api/v1/verse/bg/2/${i}?lang=en`;
+            verses.push({
+                number: i,
+                reference: "2." + i,
+                link:
+                    "https://vedabase.io/en/library/bg/2/" +
+                    i + "/"
+            });
 
-                    const response = await fetch(url);
-
-                    if (!response.ok) {
-                        throw new Error(
-                            "Could not load verse " + i
-                        );
-                    }
-
-                    const data = await response.json();
-
-                    allVerses.push(data);
-
-                    status.textContent =
-                        `Loading verse ${i} of 72...`;
-                }
-
-                displayVerses(allVerses);
-
-                status.textContent =
-                    "All 72 verses loaded successfully!";
-
-            } catch (error) {
-
-                status.textContent =
-                    "Unable to load verses. Please refresh the page.";
-
-                console.error(error);
-
-            }
         }
 
-        function displayVerses(verses) {
+        // Display verses
+
+        function displayVerses(list) {
 
             container.innerHTML = "";
 
-            verses.forEach(verse => {
+            count.textContent =
+                "Showing " + list.length + " verses";
+
+            list.forEach(verse => {
 
                 const card =
                     document.createElement("section");
 
                 card.className = "verse";
 
-                const title =
+                const heading =
                     document.createElement("h2");
 
-                title.textContent =
-                    `Bhagavad Gita ${verse.ref || ""}`;
+                heading.textContent =
+                    "Bhagavad Gita " + verse.reference;
 
-                const sanskritTitle =
-                    document.createElement("h3");
-
-                sanskritTitle.textContent = "Sanskrit";
-
-                const sanskrit =
+                const number =
                     document.createElement("p");
 
-                sanskrit.className = "sanskrit";
+                number.className = "number";
 
-                sanskrit.textContent =
-                    verse.devanagari || "Text unavailable";
+                number.textContent =
+                    "Chapter 2 | Verse " + verse.number;
 
-                const transliterationTitle =
-                    document.createElement("h3");
-
-                transliterationTitle.textContent =
-                    "Transliteration";
-
-                const transliteration =
+                const description =
                     document.createElement("p");
 
-                transliteration.className =
-                    "transliteration";
-
-                transliteration.textContent =
-                    verse.transliteration || "";
-
-                const translationTitle =
-                    document.createElement("h3");
-
-                translationTitle.textContent =
-                    "English Translation";
-
-                const translation =
-                    document.createElement("p");
-
-                translation.className = "translation";
-
-                translation.textContent =
-                    verse.translation ||
-                    "Please read the translation on Vedabase.";
+                description.textContent =
+                    "Read the original Sanskrit shloka, " +
+                    "English translation and purport of " +
+                    "this verse on Vedabase.";
 
                 const link =
                     document.createElement("a");
 
                 link.className = "button";
 
-                link.href =
-                    verse.url ||
-                    `https://vedabase.io/en/library/bg/2/${verse.ref.split("/").pop()}/`;
+                link.href = verse.link;
 
                 link.target = "_blank";
 
                 link.rel = "noopener noreferrer";
 
                 link.textContent =
-                    "Read on Vedabase";
+                    "Read Shloka & Translation";
 
                 card.append(
-                    title,
-                    sanskritTitle,
-                    sanskrit,
-                    transliterationTitle,
-                    transliteration,
-                    translationTitle,
-                    translation,
+                    heading,
+                    number,
+                    description,
                     link
                 );
 
@@ -304,29 +301,52 @@
 
         }
 
+        // Search functionality
+
         search.addEventListener("input", function () {
 
             const query =
-                search.value.toLowerCase().trim();
+                search.value.trim().toLowerCase();
 
-            const filtered =
-                allVerses.filter(verse => {
+            const filtered = verses.filter(verse => {
 
-                    return (
-                        verse.ref?.toLowerCase().includes(query) ||
-                        verse.devanagari?.toLowerCase().includes(query) ||
-                        verse.translation?.toLowerCase().includes(query)
-                    );
+                return (
+                    verse.reference.includes(query) ||
+                    String(verse.number).includes(query)
+                );
 
-                });
+            });
 
             displayVerses(filtered);
 
         });
 
-        loadVerses();
+        // Navigation
+
+        function goToFirst() {
+
+            document.getElementById("verses")
+                .scrollIntoView({
+                    behavior: "smooth"
+                });
+
+        }
+
+        function goToLast() {
+
+            window.open(
+                "https://vedabase.io/en/library/bg/2/72/",
+                "_blank"
+            );
+
+        }
+
+        // Initial display
+
+        displayVerses(verses);
 
     </script>
 
 </body>
+
 </html>
